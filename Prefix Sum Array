@@ -1,0 +1,9 @@
+class PrefixSumArray:
+    def __init__(self, nums):
+        self.nums = nums
+        self.prefix = [0]
+        for i in range(len(nums)):
+            self.prefix.append(self.prefix[i] + self.nums[i])
+
+    def query_sum(self, start, end):
+        return self.prefix[end] - self.prefix[start - 1]
